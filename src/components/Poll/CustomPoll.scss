@@ -1,0 +1,137 @@
+.custom-poll-modal {
+    .ant-modal-content {
+        border-radius: 12px;
+        overflow: hidden;
+    }
+
+    .ant-modal-header {
+        border-bottom: 1px solid #f0f0f0;
+        padding: 16px 24px;
+    }
+
+    .poll-content {
+        padding: 12px 0;
+
+        .poll-question {
+            margin-bottom: 16px;
+            color: #262626;
+        }
+
+        .poll-image {
+            margin-bottom: 20px;
+            text-align: center;
+            background: #f5f5f5;
+            padding: 10px;
+            border-radius: 8px;
+        }
+
+        .poll-options {
+            .option-card {
+                margin-bottom: 12px;
+                transition: all 0.2s;
+                border: 1px solid #f0f0f0;
+
+                &:hover {
+                    border-color: #1890ff;
+                    background: #f0f7ff;
+                }
+
+                .ant-radio-wrapper,
+                .ant-checkbox-wrapper {
+                    width: 100%;
+                    padding: 4px 0;
+                }
+            }
+
+            .image-grid {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+                /* Improved layout */
+                gap: 16px;
+                margin-bottom: 20px;
+
+                .image-option {
+                    border: 2px solid transparent;
+                    border-radius: 8px;
+                    /* Added border-radius */
+                    overflow: hidden;
+                    /* Ensure content respects border-radius */
+                    cursor: pointer;
+                    /* Indicate interactivity */
+                    transition: all 0.2s;
+                    /* Smooth transition */
+
+                    &:hover {
+                        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+                        /* Add subtle shadow on hover */
+                    }
+
+                    &.selected {
+                        border-color: #1890ff;
+                        background: #e6f7ff;
+                        box-shadow: 0 0 0 2px #1890ff;
+                        /* Highlight selected state */
+                    }
+
+                    .ant-card-cover img {
+                        height: 120px;
+                        object-fit: cover;
+                    }
+
+                    .ant-card-body {
+                        padding: 8px;
+                        text-align: center;
+                    }
+                }
+            }
+
+            .submit-btn {
+                margin-top: 20px;
+                height: 48px;
+                font-weight: bold;
+                letter-spacing: 1px;
+            }
+        }
+
+        .results-view {
+            .results-header {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                margin-bottom: 20px;
+                padding: 8px 12px;
+                background: #fafafa;
+                border-radius: 4px;
+            }
+
+            .result-item {
+                margin-bottom: 16px;
+                padding: 8px 0;
+                /* Added padding for better spacing */
+                border-bottom: 1px solid #f0f0f0;
+                /* Separator for items */
+
+                &:last-child {
+                    border-bottom: none;
+                    /* No separator for the last item */
+                }
+
+                .result-info {
+                    display: flex;
+                    justify-content: space-between;
+                    margin-bottom: 6px;
+                    font-size: 14px;
+                    /* Adjusted font size */
+                    color: #595959;
+                    /* Softer color */
+                }
+
+                .ant-progress-bg {
+                    height: 12px !important;
+                    border-radius: 6px;
+                    /* Rounded progress bar */
+                }
+            }
+        }
+    }
+}

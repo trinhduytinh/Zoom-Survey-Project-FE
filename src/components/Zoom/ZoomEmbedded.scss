@@ -1,0 +1,122 @@
+.zoom-embedded-container {
+  width: 100%;
+  height: 100%;
+  max-height: calc(100vh - 200px);
+  position: relative;
+  overflow: visible;
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 60px;
+}
+
+.zoom-meeting-root {
+  width: 100% !important;
+  height: 100% !important;
+  max-height: calc(100vh - 200px) !important;
+  position: relative !important;
+  flex: 1;
+  display: flex !important;
+  flex-direction: column !important;
+  overflow: visible !important;
+
+  // Đảm bảo Zoom SDK render đúng với kích thước đầy đủ
+  & > div,
+  & > iframe {
+    width: 100% !important;
+    height: 100% !important;
+    border: none !important;
+    position: relative !important;
+  }
+
+  // Video container styling - QUAN TRỌNG: Luôn chiếm full space
+  #wc-container,
+  #wc-content {
+    width: 100% !important;
+    height: 100% !important;
+    display: flex !important;
+    flex-direction: column !important;
+    flex: 1 !important;
+  }
+
+  .main-layout {
+    width: 100% !important;
+    height: 100% !important;
+    flex: 1 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    position: relative !important;
+  }
+
+  // Video area - chiếm toàn bộ không gian trừ footer
+  .video-container,
+  .video-list-wrap,
+  .video-layout {
+    width: 100% !important;
+    height: 100% !important;
+    flex: 1 !important;
+  }
+
+  // Gallery view - Để Zoom SDK tự quản lý layout
+  .video-list,
+  .gallery-video-container {
+    width: 100% !important;
+    height: 100% !important;
+  }
+
+  // Video tiles - Minimal override
+  .video-avatar-container,
+  .video-item {
+    position: relative !important;
+  }
+
+  // Fix cho video canvas
+  canvas {
+    max-width: 100% !important;
+    max-height: 100% !important;
+  }
+
+  // Fix cho Zoom notification bar và share bar
+  #wc-notify-bar,
+  [class*="notify"],
+  [class*="notification"],
+  [class*="sharing-indicator"],
+  [class*="share-bar"],
+  .sharing-bar {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    z-index: 9999 !important;
+  }
+
+  // Footer toolbar
+  .footer,
+  .meeting-footer,
+  .footer-toolbar {
+    position: absolute !important;
+    bottom: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    width: 100% !important;
+    background-color: #1f1f1f !important;
+  }
+}
+
+// Responsive design
+@media (max-width: 768px) {
+  .zoom-embedded-container {
+    min-height: 400px;
+  }
+
+  .zoom-meeting-root {
+    min-height: 400px;
+  }
+}
+
+// Đảm bảo không bị ảnh hưởng bởi các style global
+.zoom-embedded-container * {
+  box-sizing: border-box;
+}
+.zoom-MuiPaper-root.zoom-MuiPaper-elevation.zoom-MuiPaper-rounded.zoom-MuiPaper-elevation1.css-ip80nc {
+    width: auto;
+}

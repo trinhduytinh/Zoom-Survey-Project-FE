@@ -1,0 +1,127 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+#root {
+  min-height: 100vh;
+  width: 100%;
+  overflow-x: hidden;
+}
+
+// Zoom SDK Global Overrides - Quan trọng để hiển thị đúng
+#zmmtg-root {
+  width: 100% !important;
+  height: 100% !important;
+  max-height: 600px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  
+  // Video containers - LUÔN CHIẾM FULL SPACE
+  #wc-container,
+  #wc-content {
+    width: 100% !important;
+    height: 100% !important;
+    flex: 1 !important;
+    display: flex !important;
+    flex-direction: column !important;
+  }
+
+  // Main video layout
+  .main-layout {
+    width: 100% !important;
+    height: 100% !important;
+    flex: 1 !important;
+    display: flex !important;
+    flex-direction: column !important;
+  }
+
+  // Video area - Chiếm toàn bộ không gian
+  .video-container,
+  .video-layout,
+  .video-list-wrap {
+    flex: 1 !important;
+    width: 100% !important;
+    height: auto !important;
+    max-height: 450px !important;
+    display: flex !important;
+    overflow-y: auto !important;
+  }
+
+  // Gallery view - Để Zoom SDK tự render
+  .gallery-video-container,
+  .video-list {
+    width: 100% !important;
+    height: auto !important;
+    max-height: 450px !important;
+  }
+
+  // Video tiles - Không force layout
+  .video-avatar-container,
+  .video-item {
+    position: relative !important;
+    background-color: #1f1f1f !important;
+  }
+
+  // Canvas elements for video
+  canvas {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: contain !important;
+  }
+
+  // Footer toolbar - keep at bottom
+  .footer,
+  .meeting-footer,
+  .footer-toolbar {
+    position: sticky !important;
+    bottom: 0 !important;
+    width: 100% !important;
+    z-index: 100 !important;
+  }
+
+  // Screen Share Container - Fix layout when sharing
+  .share-container,
+  .share-container-viewport,
+  .active-share-container {
+    width: 100% !important;
+    height: auto !important;
+    max-height: 450px !important;
+    flex: 1 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    overflow: hidden !important;
+  }
+
+  // Screen Share Canvas
+  .share-canvas,
+  .share-view {
+    width: 100% !important;
+    height: 100% !important;
+    max-height: 450px !important;
+    object-fit: contain !important;
+  }
+
+  // Hide popups/dialogs that break layout
+  .zm-modal,
+  .zm-dialog,
+  .zm-popup {
+    display: none !important;
+  }
+
+  // Sidebar/participant list when screen sharing
+  .video-avatar-container-wrapper {
+    max-height: 450px !important;
+    overflow-y: auto !important;
+  }
+}

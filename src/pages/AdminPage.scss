@@ -1,0 +1,202 @@
+.admin-page {
+  min-height: 100vh;
+  background-color: #f0f2f5;
+  padding-bottom: 40px;
+}
+
+// Header
+.admin-header {
+  background: #fff;
+  padding: 16px 24px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.admin-back-button {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.admin-title {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+  color: #262626;
+  flex: 1;
+}
+
+// Content
+.admin-content {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.admin-section-card {
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+
+  .ant-card-head {
+    border-bottom: 2px solid #f0f0f0;
+
+    .ant-card-head-title {
+      font-size: 16px;
+      font-weight: 600;
+      color: #262626;
+    }
+  }
+
+  .ant-card-body {
+    padding: 24px;
+  }
+}
+
+// Section 1: Meeting Info
+.admin-create-meeting-button {
+  height: 44px;
+  font-size: 15px;
+  font-weight: 600;
+  margin-top: 8px;
+}
+
+.admin-meeting-result {
+  margin-top: 16px;
+
+  .result-info {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .result-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px;
+    background-color: #fafafa;
+    border-radius: 6px;
+    border: 1px solid #f0f0f0;
+
+    .result-label {
+      font-weight: 600;
+      color: #262626;
+      min-width: 120px;
+    }
+
+    .result-value {
+      font-family: 'Courier New', monospace;
+      font-size: 15px;
+      color: #1890ff;
+      font-weight: 500;
+      word-break: break-all;
+    }
+  }
+}
+
+// Section 2: Question Bank
+.admin-question-upload {
+  .ant-upload-select-picture-card {
+    width: 120px;
+    height: 120px;
+    margin: 0;
+  }
+}
+
+.admin-image-preview {
+  margin-top: 8px;
+  text-align: center;
+
+  img {
+    max-width: 100%;
+    max-height: 200px;
+    border-radius: 4px;
+    border: 1px solid #d9d9d9;
+    margin-bottom: 8px;
+  }
+}
+
+.admin-questions-list {
+  margin-top: 16px;
+
+  h4 {
+    font-size: 14px;
+    font-weight: 600;
+    color: #262626;
+    margin-bottom: 12px;
+  }
+
+  .ant-list-item {
+    padding: 12px 0;
+    border-bottom: 1px solid #f0f0f0;
+
+    &:last-child {
+      border-bottom: none;
+    }
+  }
+}
+
+// Footer
+.admin-footer {
+  margin-top: 24px;
+  padding: 0 24px;
+
+  .admin-start-meeting-button {
+    height: 52px;
+    font-size: 16px;
+    font-weight: 600;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border: none;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+
+    &:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
+    }
+
+    &:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+  }
+}
+
+// Responsive
+@media (max-width: 768px) {
+  .admin-header {
+    padding: 12px 16px;
+
+    .admin-title {
+      font-size: 18px;
+    }
+  }
+
+  .admin-content {
+    padding: 16px;
+    gap: 16px;
+  }
+
+  .admin-section-card {
+    .ant-card-body {
+      padding: 20px;
+    }
+  }
+
+  .admin-footer {
+    padding: 0 16px;
+
+    .admin-start-meeting-button {
+      height: 48px;
+      font-size: 15px;
+    }
+  }
+}
